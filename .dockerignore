@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+.ipynb_checkpoints
+mlflow_store
+airflow_logs
+artifacts
+data/prepared
+*.parquet

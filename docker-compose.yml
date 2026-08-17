@@ -1,0 +1,60 @@
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    command:
+      - mlflow
+      - server
+
+      - --host
+      - 0.0.0.0
+
+      - --port
+      - "5000"
+
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+
+      - --artifacts-destination
+      - /mlflow/artifacts
+
+      - --allowed-hosts
+      - "localhost:*,127.0.0.1:*,mlflow:*"
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - ./mlflow_store:/mlflow
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    command: airflow standalone
+    depends_on:
+      - mlflow
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/dags
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PYTHONPATH: /opt/airflow/project/src
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/opt/airflow/project
+
+  batch:
+    profiles: ["batch"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - mlflow
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    command: python scripts/run_daily_forecast.py

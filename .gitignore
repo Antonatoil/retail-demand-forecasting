@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data
+data/raw/
+data/prepared/
+data_for_ts/
+*.parquet
+*.feather
+*.arrow
+*.csv
+*.tsv
+*.xlsx
+*.xls
+
+# MLflow
+mlruns/
+mlflow_store/
+mlflow.db
+*.db
+
+# Airflow runtime
+airflow.db
+airflow.cfg
+logs/
+airflow_logs/
+standalone_admin_password.txt
+simple_auth_manager_passwords.json.generated
+
+# Generated artifacts
+artifacts/model_registry/
+artifacts/models/
+artifacts/predictions/
+artifacts/recommendations/
+artifacts/monitoring/
+
+# Model binaries
+*.bin
+*.pkl
+*.pickle
+*.joblib
+
+# Logs / temp
+*.log
+tmp/
+temp/
+.cache/
+
+# Docker local overrides
+docker-compose.override.yml
+
+# Keep documentation placeholders
+!data/README.md
+!artifacts/README.md
+
+# Notebook backups
+notebooks/*_backup.ipynb
+notebooks/*-backup.ipynb
