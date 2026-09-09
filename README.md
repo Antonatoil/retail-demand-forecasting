@@ -198,6 +198,62 @@ python scripts/extract_from_mssql.py
 ~~~
 
 
+
+## External Weather API Layer
+
+The project also includes an external weather ingestion layer based on the **Open-Meteo Historical Weather API**.
+
+Store cities are read from Microsoft SQL Server, resolved to geographic coordinates, and used to retrieve historical daily weather data.
+
+Prepared weather features include:
+
+- mean, minimum and maximum temperature;
+- daily temperature range;
+- precipitation;
+- rain amount;
+- binary rain indicator.
+
+The weather dataset is joined with retail sales by **date and store city**.
+
+For the current demo slice:
+
+- 2 store cities were processed;
+- 142 city-date weather records were retrieved;
+- 185,246 sales rows were enriched;
+- weather join match rate was 100%.
+
+~~~text
+MS SQL Server
+stores + sales
+      |
+      +------------------+
+      |                  |
+      v                  v
+store city        Open-Meteo API
+                         |
+                         v
+                 historical weather
+                         |
+                         v
+              temperature / rain
+                         |
+      +------------------+
+      |
+      v
+sales + weather features
+~~~
+
+Weather features are prepared as an external feature source but are **not included in the final production LightGBM model**. Their impact on forecast quality was not evaluated, so no model improvement from weather is claimed.
+
+### Run weather ingestion
+
+~~~bash
+python scripts/fetch_weather.py
+~~~
+
+Generated weather datasets are stored locally under `data/weather/` and are excluded from Git.
+
+
 ## MLOps
 
 The project includes:

@@ -82,3 +82,6 @@ notebooks/*-backup.ipynb
 
 # Local MS SQL Server demo data
 data/sql_sample/
+
+# Generated external weather data
+data/weather/
