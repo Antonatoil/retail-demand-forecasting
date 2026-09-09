@@ -139,6 +139,65 @@ inventory_source = simulated_demo
 
 The replenishment layer demonstrates integration logic; it does not claim measured inventory optimization.
 
+
+## MS SQL Server Source Layer
+
+The project includes a production-like **Microsoft SQL Server 2022** source layer running in Docker.
+
+The demo database contains:
+
+- `dbo.sales_daily` ? daily SKU ? Store sales fact table;
+- `dbo.stores` ? store dimension;
+- `dbo.items` ? item dimension.
+
+For reproducible development, a representative historical sample is loaded into SQL Server:
+
+- 10 stores;
+- 300 items;
+- 185,246 daily sales rows.
+
+The SQL extraction layer demonstrates:
+
+- CTEs;
+- `INNER JOIN`;
+- `LAG()` window functions;
+- rolling `AVG() OVER()`;
+- `SUM() OVER()`;
+- `ROW_NUMBER()`;
+- indexes for date and SKU ? Store access patterns.
+
+Python connects to SQL Server through `pymssql` and receives the extracted dataset for downstream ML processing.
+
+~~~text
+MS SQL Server
+      |
+      v
+sales_daily + stores + items
+      |
+      v
+SQL extraction
+CTE / JOIN / LAG / rolling windows
+      |
+      v
+Python feature pipeline
+      |
+      v
+Demand forecasting
+SKU x Store
+7 / 14 / 30 days
+~~~
+
+The full 125M-row Favorita source is not copied into the demo database. A smaller representative slice is used to demonstrate the database and extraction architecture.
+
+### Run MS SQL Server source layer
+
+~~~bash
+docker compose -f docker-compose.yml -f docker-compose.mssql.yml up -d mssql
+python scripts/init_mssql.py
+python scripts/extract_from_mssql.py
+~~~
+
+
 ## MLOps
 
 The project includes:
@@ -198,7 +257,7 @@ Airflow UI: `http://localhost:8080`
 
 ## Stack
 
-**Python, pandas, NumPy, LightGBM, scikit-learn, statsmodels, Prophet, MLflow, Apache Airflow, Docker, Docker Compose, Parquet, PyArrow, Jupyter**
+**Python, SQL, Microsoft SQL Server, pandas, NumPy, LightGBM, scikit-learn, statsmodels, Prophet, MLflow, Apache Airflow, Docker, Docker Compose, Parquet, PyArrow, Jupyter**
 
 ## Limitations
 

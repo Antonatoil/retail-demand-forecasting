@@ -79,3 +79,6 @@ docker-compose.override.yml
 # Notebook backups
 notebooks/*_backup.ipynb
 notebooks/*-backup.ipynb
+
+# Local MS SQL Server demo data
+data/sql_sample/
